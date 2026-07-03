@@ -1,0 +1,132 @@
+:root {
+  --bg-start: #6a5acd;
+  --bg-end: #7b68ee;
+  --card-bg: #ffffff;
+  --text-main: #2b2b3c;
+  --text-muted: #8a8aa3;
+  --accent: #5b6cff;
+  --danger: #ff5c5c;
+  --border: #eceaf7;
+}
+
+body.dark {
+  --bg-start: #14141f;
+  --bg-end: #1f1f30;
+  --card-bg: #24243a;
+  --text-main: #f1f1f8;
+  --text-muted: #9a9ab3;
+  --accent: #7b8bff;
+  --danger: #ff6b6b;
+  --border: #35354f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+  min-height: 100vh;
+  padding: 30px 15px;
+  color: var(--text-main);
+  transition: background 0.3s ease;
+}
+
+.dashboard {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.greeting-card { text-align: center; position: relative; }
+.clock { font-size: 2.2rem; font-weight: 600; color: var(--accent); }
+.date { color: var(--text-muted); margin-top: 4px; }
+.greeting-row h1 { font-size: 1.4rem; margin-top: 10px; display: inline; }
+.greeting-row span { font-size: 1.4rem; margin-left: 6px; font-weight: 600; color: var(--accent); }
+
+.name-input-row { margin-top: 14px; display: flex; gap: 8px; justify-content: center; }
+.name-input-row input {
+  padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-main);
+}
+.name-input-row button, .theme-toggle {
+  padding: 8px 14px; border: none; border-radius: 8px; background: var(--accent);
+  color: #fff; cursor: pointer; font-weight: 600;
+}
+.theme-toggle { margin-top: 14px; background: var(--text-muted); }
+
+.middle-row {
+  display: flex; gap: 20px; flex-wrap: wrap;
+}
+.timer-card, .tasks-card { flex: 1; min-width: 260px; }
+
+.timer-display {
+  font-size: 2.5rem; text-align: center; margin: 16px 0;
+  color: var(--accent); font-weight: 700;
+}
+.timer-buttons { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
+.timer-buttons button, .pomodoro-setting button {
+  padding: 8px 16px; border: none; border-radius: 8px;
+  background: var(--accent); color: #fff; cursor: pointer; font-weight: 600;
+}
+#stopBtn { background: var(--danger); }
+#resetBtn { background: var(--text-muted); }
+
+.pomodoro-setting {
+  display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 0.85rem;
+}
+.pomodoro-setting input { width: 60px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--border); }
+
+.task-input-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.task-input-row input {
+  flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-main);
+}
+.task-input-row button {
+  padding: 8px 16px; border: none; border-radius: 8px; background: var(--accent);
+  color: #fff; cursor: pointer; font-weight: 600;
+}
+
+#taskList { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+#taskList li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  border-radius: 8px; border: 1px solid var(--border);
+}
+#taskList li.done span.task-text { text-decoration: line-through; color: var(--text-muted); }
+.task-text { flex: 1; }
+.task-actions button {
+  border: none; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 0.8rem; margin-left: 4px;
+}
+.edit-btn { background: #ffd166; }
+.delete-btn { background: var(--danger); color: #fff; }
+
+.link-input-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.link-input-row input {
+  flex: 1; min-width: 120px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-main);
+}
+.link-input-row button {
+  padding: 8px 16px; border: none; border-radius: 8px; background: var(--accent);
+  color: #fff; cursor: pointer; font-weight: 600;
+}
+.link-list { display: flex; gap: 10px; flex-wrap: wrap; }
+.link-item {
+  display: flex; align-items: center; gap: 8px; background: var(--accent);
+  color: #fff; padding: 8px 14px; border-radius: 20px; cursor: pointer; font-weight: 600;
+}
+.link-item button {
+  background: rgba(255,255,255,0.3); border: none; border-radius: 50%;
+  width: 18px; height: 18px; color: #fff; cursor: pointer; font-size: 0.7rem; line-height: 1;
+}
+
+@media (max-width: 600px) {
+  .middle-row { flex-direction: column; }
+}
